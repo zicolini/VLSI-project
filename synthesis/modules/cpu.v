@@ -151,8 +151,8 @@ always @(*) begin
             pc_ld = 0;
             sp_ld = 0;
             pc_inc = 1;
-            ir_in = {mem_in, {16{1'b0}}}; //ne valja
-            ir_ld = 1;                    //ne valja
+            ir_in = {mem_in, {16{1'b0}}}; 
+            ir_ld = 1;                    
             state_next = decode;
         end
 
@@ -200,7 +200,7 @@ always @(*) begin
                 DIV: state_next= fetch1;
                 STOP: begin
                     state_next = end_state;
-                    if(mem_in[11:8]) begin //mozda bez 1000, zavisi
+                    if(mem_in[11:8]) begin 
                         mem_addr = mem_in[10:8];
                         state_next = out_a_state;
                     end
@@ -237,11 +237,8 @@ always @(*) begin
             // u mem in je c
             //mem_addr = mem_in; 
             //mem_we = 1'b0;
-            a_ld = 1'b1;   //mozda moze bez next-reg
-            a_in = mem_in; //i tu je dobro valjda
-            //if(IR.out[31])
-            //state_next = out_c;
-            //else
+            a_ld = 1'b1;   
+            a_in = mem_in; 
             mem_addr = ir[22:20];
             mem_we = 1'b0;
             state_next = load_b;
@@ -258,7 +255,7 @@ always @(*) begin
                 alu_oc = ir[30:28] - 1;
                 if(ir[31:28]) a_in = alu;
                 else a_in = mem_in; 
-                //mem_data = mem_in; //ovde isto dobro sad valjda
+                //mem_data = mem_in; 
                 mem_addr = ir[26:24];
                 mem_we = 1'b0;
                 state_next = save;
@@ -291,8 +288,6 @@ always @(*) begin
 
         save: begin
             //u mem_in je podatak a ili adresa od podatka a
-            //u mem addr je realna addr a nije :((((
-            //u memdata je b nijeeee :(((
             //u acc je alu ili b 
             state_next = fetch1;
             mem_addr = (ir[27]) ? mem_in : ir[26:24]; // sad je u mem_addr prava adresa a
